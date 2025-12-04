@@ -2,15 +2,15 @@ require('dotenv').config();
 // pake postgreesql biar bisa di deploy ke vercel
 const { Client } = require('pg');
 
-const POSTGREE_URL_A = process.env.POSTGREE_URL_A;
+const POSTGREE_URL = process.env.POSTGREE_URL;
 
 // deklarasi client biar bisa diexport
 let pgClientVendorA;
 
-const connectionVendorA = async () => {
+const connectionPostgree = async () => {
     // inisialisasi client
     pgClientVendorA = new Client({
-        connectionString: POSTGREE_URL_A,
+        connectionString: POSTGREE_URL,
     });
 
     try {
@@ -35,19 +35,14 @@ const connectionVendorA = async () => {
 
         if (parseInt(checkResult.rows[0].count) === 0) {
             console.log("Seeding data VendorA...");
-            const insert = `INSERT INTO products (kd_produk, nm_brg, hrg, ket_stok) 
-                            VALUES ($1, $2, $3, $4)`;
-
+            const insert = `INSERT INTO products (kd_produk, nm_brg, hrg, ket_stok) VALUES ($1, $2, $3, $4)`;
             await pgClientVendorA.query(insert, ["A001", "Kopi Bubuk 100g", "15000", "ada"]);
             await pgClientVendorA.query(insert, ["A002", "Gula Pasir 1Kg", "14000", "habis"]);
-
             console.log("Berhasil insert data VendorA.");
         } else {
             console.log("Data VendorA sudah ada, tidak di-insert ulang.");
         }
-
         return pgClientVendorA;
-
     } catch (err) {
         console.error("Koneksi NeonDB VendorA gagal:", err.message);
         throw err;
@@ -56,6 +51,6 @@ const connectionVendorA = async () => {
 
 // Export
 module.exports = {
-    connectionVendorA,
+    connectionPostgree,
     getPgClientVendorA: () => pgClientVendorA
 };
