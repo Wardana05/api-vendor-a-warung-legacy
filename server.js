@@ -8,7 +8,7 @@ const port = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// Fungsi GET All (SAMA seperti Vendor C)
+// fungsi get all
 const getAll = async (sql) => {
     const client = getPgClientVendorA();
     if (!client) {
@@ -19,14 +19,14 @@ const getAll = async (sql) => {
     return result.rows;
 };
 
-// ROUTE UTAMA (SAMA seperti Vendor C)
+// route utama
 app.get('/', (req, res) => {
     res.json({
         message: "API Vendor A is running. Access /api/products for data."
     });
 });
 
-// STATUS (SAMA seperti Vendor C)
+// status
 app.get('/status', (req, res) => {
     res.json({
         status: 'OK',
@@ -35,7 +35,7 @@ app.get('/status', (req, res) => {
     });
 });
 
-// ROUTE PRODUK (STRUKTUR TETAP TEXT SESUAI VENDOR A)
+// route produk
 app.get('/api/products', async (req, res) => {
     try {
         const data = await getAll("SELECT * FROM products ORDER BY kd_produk ASC");
@@ -48,12 +48,12 @@ app.get('/api/products', async (req, res) => {
     }
 });
 
-// 404 HANDLER (SAMA seperti Vendor C)
+// 404 eror
 app.use((req, res) => {
     res.status(404).json({ error: "Route not found" });
 });
 
-// START SERVER (FORMAT SAMA PERSIS DENGAN Vendor C)
+// start server
 async function startServer() {
     try {
         await connectionVendorA(); // koneksi + create table + seeding
